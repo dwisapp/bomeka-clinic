@@ -1,26 +1,143 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@custom-variant dark (&:is(.dark *));
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --font-heading: var(--font-geist-sans);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* Bomeka Brand Palette — Medical Blue + Clean White (ClinicHub-inspired) */
+:root {
+  --brand-50: #f0f7fb;
+  --brand-100: #d9edf7;
+  --brand-200: #b3dbf0;
+  --brand-300: #7dc1e1;
+  --brand-400: #4aa3cc;
+  --brand-500: #2b8ab5;
+  --brand-600: #207098;
+  --brand-700: #1c5b7d;
+  --brand-800: #1a4d68;
+  --brand-900: #174157;
+  --brand-950: #0e2a3a;
+
+  --background: #fafcfd;
+  --foreground: #141c21;
+  --card: #ffffff;
+  --card-foreground: #141c21;
+  --popover: #ffffff;
+  --popover-foreground: #141c21;
+  --primary: #1c5b7d;
+  --primary-foreground: #f0f7fb;
+  --secondary: #f4f7f9;
+  --secondary-foreground: #174157;
+  --muted: #f4f7f9;
+  --muted-foreground: #5c727f;
+  --accent: #e0eff5;
+  --accent-foreground: #174157;
+  --destructive: #c44b4b;
+  --border: #dce8ef;
+  --input: #dce8ef;
+  --ring: #2b8ab5;
+  --chart-1: #2b8ab5;
+  --chart-2: #4aa3cc;
+  --chart-3: #7dc1e1;
+  --chart-4: #b3dbf0;
+  --chart-5: #d9edf7;
+  --radius: 0.75rem;
+  --sidebar: #fafcfd;
+  --sidebar-foreground: #141c21;
+  --sidebar-primary: #1c5b7d;
+  --sidebar-primary-foreground: #f0f7fb;
+  --sidebar-accent: #f4f7f9;
+  --sidebar-accent-foreground: #174157;
+  --sidebar-border: #dce8ef;
+  --sidebar-ring: #2b8ab5;
+}
+
+.dark {
+  --background: #0c151a;
+  --foreground: #e6edf1;
+  --card: #141d23;
+  --card-foreground: #e6edf1;
+  --popover: #141d23;
+  --popover-foreground: #e6edf1;
+  --primary: #4aa3cc;
+  --primary-foreground: #0c151a;
+  --secondary: #19242b;
+  --secondary-foreground: #e6edf1;
+  --muted: #19242b;
+  --muted-foreground: #7d929e;
+  --accent: #19242b;
+  --accent-foreground: #e6edf1;
+  --destructive: #e05555;
+  --border: #23303a;
+  --input: #23303a;
+  --ring: #2b8ab5;
+  --chart-1: #4aa3cc;
+  --chart-2: #2b8ab5;
+  --chart-3: #207098;
+  --chart-4: #1c5b7d;
+  --chart-5: #174157;
+  --sidebar: #0c151a;
+  --sidebar-foreground: #e6edf1;
+  --sidebar-primary: #4aa3cc;
+  --sidebar-primary-foreground: #0c151a;
+  --sidebar-accent: #19242b;
+  --sidebar-accent-foreground: #e6edf1;
+  --sidebar-border: #23303a;
+  --sidebar-ring: #2b8ab5;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
   }
-}
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
+  }
 }
